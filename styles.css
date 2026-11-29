@@ -1,0 +1,1347 @@
+:root {
+  --gold-light: #fff1c2;
+  --gold: #d6af49;
+  --gold-deep: #8c6318;
+  --peacock-dark: #072930;
+  --peacock-teal: #116f75;
+  --maroon-ink: #6d1f24;
+  --charcoal-ink: #1e1c1a;
+  --muted-ink: #54493f;
+  --cream: #faf3e3;
+
+  --font-script: "Alex Brush", "Brush Script MT", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-tamil-serif: "Noto Serif Tamil", "Noto Sans Tamil", serif;
+  --font-tamil-sans: "Noto Sans Tamil", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 35%, #12362d 0%, #071b16 58%, #030b09 100%);
+  color: var(--charcoal-ink);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+body.lang-ta {
+  font-family: var(--font-tamil-sans);
+}
+
+body.lang-ta .kicker-sm,
+body.lang-ta .elder-name,
+body.lang-ta .parents-names,
+body.lang-ta .invite-prelude,
+body.lang-ta .scratch-title,
+body.lang-ta .revealed-day,
+body.lang-ta .revealed-date,
+body.lang-ta .venue-heading,
+body.lang-ta .venue-address,
+body.lang-ta .venue-time,
+body.lang-ta .siblings-heading,
+body.lang-ta .siblings-names,
+body.lang-ta .siblings-note,
+body.lang-ta .couple-script-line,
+body.lang-ta .page-scroll-pill,
+body.lang-ta .tap-hint,
+body.lang-ta .floating-pill-btn,
+body.lang-ta .replay-pill-btn {
+  font-family: var(--font-tamil-serif);
+  letter-spacing: 0.02em;
+}
+
+body.lang-ta .couple-script-line {
+  font-size: clamp(1.32rem, 2.9vh, 1.72rem);
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+body.lang-ta .siblings-names {
+  font-size: clamp(1.2rem, 2.7vh, 1.55rem);
+  font-weight: 700;
+}
+
+/* =====================================================
+   PHONE VIEW STAGE (682:1024 Portrait Card)
+   ===================================================== */
+.royal-stage {
+  position: relative;
+  height: min(96dvh, 860px);
+  aspect-ratio: 682 / 1024;
+  max-width: 100vw;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(214, 175, 73, 0.38);
+  background: #062b22;
+}
+
+@media (max-width: 540px) {
+  .royal-stage {
+    width: 100vw;
+    height: 100dvh;
+    aspect-ratio: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* Language Switcher Button */
+.lang-toggle-btn {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  border: 1px solid rgba(255, 235, 175, 0.62);
+  background: rgba(5, 32, 26, 0.86);
+  color: var(--gold-light);
+  padding: 0.34rem 0.9rem;
+  border-radius: 999px;
+  font-family: var(--font-tamil-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.lang-toggle-btn:hover {
+  transform: translateX(-50%) translateY(-1px);
+  background: rgba(11, 56, 46, 0.96);
+}
+
+/* Sunlit Temple Courtyard Backdrop */
+.courtyard-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    #4c3d2c 0%,
+    #9c8564 26%,
+    #e9d9ba 58%,
+    #cbb48d 84%,
+    #70593d 100%
+  );
+}
+
+.courtyard-sunlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 34%,
+    rgba(255, 248, 224, 0.92) 0%,
+    rgba(255, 224, 152, 0.45) 38%,
+    rgba(30, 22, 14, 0.45) 85%
+  );
+}
+
+.courtyard-curtains {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 246, 224, 0.28) 0%, transparent 70%);
+  opacity: 0.7;
+}
+
+.courtyard-pillar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  background: linear-gradient(90deg, #2b1d12, #4d3522 50%, #26190f);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.48);
+}
+
+.pillar-left {
+  left: 0;
+}
+
+.pillar-right {
+  right: 0;
+}
+
+.courtyard-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18%;
+  background: linear-gradient(to bottom, rgba(72, 54, 36, 0.15), rgba(32, 23, 14, 0.85));
+}
+
+#particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 16;
+  pointer-events: none;
+}
+
+/* =====================================================
+   SCENE 1: PEACOCK FEATHER DOUBLE DOORS + S M BUTTON
+   ===================================================== */
+.scene-doors-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  perspective: 1100px;
+  transition: opacity 0.45s ease 1s, visibility 0.45s ease 1s;
+}
+
+body.state-opening .scene-doors-layer,
+body.state-ganesha .scene-doors-layer,
+body.state-invite .scene-doors-layer {
+  pointer-events: none;
+}
+
+body.state-ganesha .scene-doors-layer,
+body.state-invite .scene-doors-layer {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.door-panel {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  background-image: url("assets/peacock-doors.jpg");
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.door-left {
+  transform-origin: left center;
+  background-position: left center;
+}
+
+.door-right {
+  transform-origin: right center;
+  background-position: right center;
+}
+
+body.state-opening .door-left,
+body.state-ganesha .door-left,
+body.state-invite .door-left {
+  transform: translateX(-102%) rotateY(-18deg);
+}
+
+body.state-opening .door-right,
+body.state-ganesha .door-right,
+body.state-invite .door-right {
+  transform: translateX(102%) rotateY(18deg);
+}
+
+.seal-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  z-index: 6;
+  transition: opacity 0.14s ease, transform 0.2s ease;
+}
+
+body.state-opening .seal-center,
+body.state-ganesha .seal-center,
+body.state-invite .seal-center {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.seal-img-btn {
+  position: relative;
+  width: min(56vw, 232px);
+  height: min(56vw, 232px);
+  border: none;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  outline: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.seal-img-btn:hover,
+.seal-img-btn:focus-visible {
+  transform: scale(1.06);
+}
+
+.seal-img-btn:active {
+  transform: scale(0.96);
+}
+
+.seal-pulse-ring {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 236, 179, 0.55);
+  box-shadow: 0 0 34px rgba(255, 215, 110, 0.52);
+  animation: pulseHalo 2.6s ease-in-out infinite;
+}
+
+@keyframes pulseHalo {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.seal-btn-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 18px rgba(255, 218, 120, 0.38));
+}
+
+.tap-hint {
+  margin: 0;
+  padding: 0.34rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(5, 28, 33, 0.78);
+  border: 1px solid rgba(255, 232, 168, 0.45);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* =====================================================
+   SCENE 2: LORD GANESHA & LORD MURUGA ON SWING
+   ===================================================== */
+.scene-ganesha-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.75s ease 0.25s;
+}
+
+body.state-opening .scene-ganesha-layer,
+body.state-ganesha .scene-ganesha-layer {
+  opacity: 1;
+}
+
+body.state-ganesha .scene-ganesha-layer {
+  pointer-events: auto;
+}
+
+body.state-invite .scene-ganesha-layer {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+
+.ganesha-aura {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 236, 178, 0.55) 0%, rgba(255, 236, 178, 0) 70%);
+  animation: auraBreath 4s ease-in-out infinite;
+}
+
+@keyframes auraBreath {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.swing-rig {
+  width: 96%;
+  height: 90%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  transform-origin: 50% 0%;
+  animation: swingPendulum 4.6s ease-in-out infinite;
+}
+
+@keyframes swingPendulum {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+.ganesha-swing-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center;
+  display: block;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.42));
+}
+
+.floating-pill-btn {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255, 235, 175, 0.65);
+  background: rgba(11, 56, 62, 0.86);
+  color: var(--gold-light);
+  padding: 0.52rem 1.15rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.floating-pill-btn:hover {
+  transform: translateX(-50%) translateY(-2px);
+  background: rgba(16, 82, 90, 0.96);
+}
+
+/* =====================================================
+   SCENE 3: 6-PAGE PHONE INVITATION
+   ===================================================== */
+.scene-invite-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.85s ease, visibility 0.85s ease;
+}
+
+body.state-invite .scene-invite-layer {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.invite-scroll-container {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  scrollbar-width: none;
+}
+
+.invite-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.invite-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  scroll-snap-align: start;
+  overflow: hidden;
+  background: #062b22;
+}
+
+.invite-bg-img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+}
+
+/* =====================================================
+   SWAYING BELLS ON PAGES (FEATHERS REMAIN STATIC)
+   ===================================================== */
+.swaying-bell {
+  position: absolute;
+  top: 0;
+  z-index: 4;
+  width: 11.2%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  transform-origin: 50% 0%;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.52));
+}
+
+.swaying-bell-left {
+  left: 2.1%;
+  animation: bellSwing 3.2s ease-in-out infinite;
+}
+
+.swaying-bell-right {
+  right: 2.1%;
+  animation: bellSwing 3.2s ease-in-out -1.6s infinite;
+}
+
+@keyframes bellSwing {
+  0%,
+  100% {
+    transform: rotate(-5.5deg);
+  }
+  50% {
+    transform: rotate(5.5deg);
+  }
+}
+
+/* =====================================================
+   PAGE 1: CITY ANIMATED ROUTE + HEART + TAMIL BADGES
+   ===================================================== */
+.city-route-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+#city-mask-path {
+  stroke-dasharray: 480;
+  stroke-dashoffset: 480;
+}
+
+body.state-invite #city-mask-path {
+  animation: drawCityRoute 1.9s cubic-bezier(0.35, 0, 0.25, 1) 0.25s forwards;
+}
+
+@keyframes drawCityRoute {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.city-heart-group {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+body.state-invite .city-heart-group {
+  animation:
+    heartBloom 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards,
+    heartBeat 2.2s ease-in-out 2.4s infinite;
+}
+
+@keyframes heartBloom {
+  0% {
+    opacity: 0;
+    transform: translate(362px, 566px) scale(0.2);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(362px, 566px) scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(362px, 566px) scale(1);
+  }
+}
+
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: translate(362px, 566px) scale(1);
+  }
+  50% {
+    transform: translate(362px, 566px) scale(1.09);
+  }
+}
+
+.tamil-city-badge {
+  position: absolute;
+  z-index: 5;
+  padding: 0.22rem 0.72rem;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #fff8e2, #f5e2b0);
+  border: 1px solid #b5852a;
+  font-family: var(--font-tamil-serif);
+  font-size: clamp(0.75rem, 1.7vh, 0.94rem);
+  font-weight: 700;
+  color: #35210a;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+.badge-mayilai {
+  top: 40.3%;
+  left: 55.5%;
+}
+
+.badge-nellai {
+  top: 80.7%;
+  left: 11.5%;
+}
+
+/* Scroll Pill Buttons */
+.page-scroll-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding: 0.38rem 0.92rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.page-scroll-pill:hover {
+  transform: translateY(2px);
+}
+
+.city-scroll-pill {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  background: rgba(5, 36, 29, 0.88);
+  border: 1px solid rgba(255, 232, 168, 0.65);
+  color: var(--gold-light);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+}
+
+.city-scroll-pill:hover {
+  transform: translateX(-50%) translateY(2px);
+}
+
+.light-pill {
+  background: rgba(11, 66, 73, 0.08);
+  border: 1px solid rgba(140, 99, 24, 0.44);
+  color: var(--peacock-dark);
+}
+
+.bottom-edge-pill {
+  position: absolute;
+  bottom: 1.6%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  background: rgba(5, 36, 29, 0.9);
+  border: 1px solid rgba(255, 232, 168, 0.65);
+  color: var(--gold-light);
+}
+
+.bottom-edge-pill:hover {
+  transform: translateX(-50%) translateY(2px);
+}
+
+/* =====================================================
+   PAGE 2, 3, 6: OVAL FRAME CONTENT
+   ===================================================== */
+.oval-inner-content {
+  position: absolute;
+  top: 22.8%;
+  bottom: 14.5%;
+  left: 19%;
+  right: 19%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.32rem, 1.25vh, 0.78rem);
+  text-align: center;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.oval-inner-content::-webkit-scrollbar {
+  display: none;
+}
+
+.lineage-block,
+.venue-block,
+.siblings-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.14rem;
+}
+
+.kicker-sm {
+  margin: 0.18rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(0.54rem, 1.15vh, 0.66rem);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.elder-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 2.25vh, 1.32rem);
+  font-weight: 700;
+  color: var(--maroon-ink);
+}
+
+.parents-names {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 2.05vh, 1.2rem);
+  font-weight: 600;
+  line-height: 1.24;
+  color: var(--charcoal-ink);
+}
+
+.amp-inline {
+  margin: 0 0.22rem;
+  font-style: italic;
+  color: var(--gold-deep);
+}
+
+.gold-flourish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 66%;
+  margin: 0.16rem 0;
+}
+
+.gold-flourish span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+.gold-flourish i {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border: 1.2px solid var(--gold-deep);
+  background: var(--gold-light);
+}
+
+.invite-prelude {
+  margin: 0.35rem 0 0;
+  max-width: 24ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.84rem, 1.75vh, 1rem);
+  line-height: 1.3;
+  color: var(--muted-ink);
+}
+
+/* =====================================================
+   PAGE 3: PEACOCK FEATHER QUILL WRITING BRIDE & GROOM
+   ===================================================== */
+.quill-stage {
+  position: relative;
+  width: 100%;
+  padding: 0.8rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.write-line {
+  position: relative;
+  display: inline-block;
+  clip-path: inset(0 100% 0 0);
+}
+
+.quill-stage.is-writing .write-line-1 {
+  animation: inkReveal 1.65s linear 0.25s forwards;
+}
+
+.quill-stage.is-writing .write-line-amp {
+  animation: inkReveal 0.45s linear 1.95s forwards;
+}
+
+.quill-stage.is-writing .write-line-2 {
+  animation: inkReveal 1.65s linear 2.45s forwards;
+}
+
+@keyframes inkReveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+.couple-script-line {
+  display: inline-block;
+  font-family: var(--font-script);
+  font-size: clamp(2.15rem, 4.9vh, 2.95rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--maroon-ink);
+  text-shadow: 0 1px 0 rgba(214, 175, 73, 0.28);
+}
+
+.couple-amp {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.3rem, 2.8vh, 1.65rem);
+  color: var(--gold-deep);
+}
+
+.peacock-quill {
+  position: absolute;
+  width: 74px;
+  height: 82px;
+  left: 12%;
+  top: -18%;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+}
+
+.quill-stage.is-writing .peacock-quill {
+  animation: quillWritePath 4.35s linear 0.15s forwards;
+}
+
+@keyframes quillWritePath {
+  0% {
+    opacity: 0;
+    left: 10%;
+    top: -18%;
+    transform: rotate(-10deg);
+  }
+  4% {
+    opacity: 1;
+  }
+  12% {
+    left: 25%;
+    top: -22%;
+    transform: rotate(-4deg);
+  }
+  22% {
+    left: 48%;
+    top: -14%;
+    transform: rotate(-12deg);
+  }
+  32% {
+    left: 68%;
+    top: -22%;
+    transform: rotate(-5deg);
+  }
+  42% {
+    left: 84%;
+    top: -16%;
+    transform: rotate(-8deg);
+  }
+  47% {
+    left: 48%;
+    top: 16%;
+    transform: rotate(-14deg);
+  }
+  54% {
+    left: 12%;
+    top: 32%;
+    transform: rotate(-8deg);
+  }
+  65% {
+    left: 34%;
+    top: 26%;
+    transform: rotate(-3deg);
+  }
+  77% {
+    left: 58%;
+    top: 34%;
+    transform: rotate(-11deg);
+  }
+  88% {
+    left: 82%;
+    top: 26%;
+    transform: rotate(-6deg);
+  }
+  94% {
+    opacity: 1;
+    left: 86%;
+    top: 24%;
+  }
+  100% {
+    opacity: 0;
+    left: 92%;
+    top: 16%;
+    transform: rotate(6deg);
+  }
+}
+
+.couple-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mini-replay-write {
+  border: none;
+  background: transparent;
+  padding: 0.2rem 0.5rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--peacock-teal);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* =====================================================
+   PAGE 4: DATE REVEAL + SPARKS + PLAQUE COUNTDOWN
+   ===================================================== */
+.date-top-zone {
+  position: absolute;
+  top: 22.3%;
+  bottom: 40.5%;
+  left: 13%;
+  right: 13%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22rem;
+  text-align: center;
+}
+
+.scratch-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 2.1vh, 1.22rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--maroon-ink);
+}
+
+.scratch-plaque-box {
+  position: relative;
+  height: 73%;
+  max-width: 96%;
+  aspect-ratio: 993 / 811;
+  display: grid;
+  place-items: center;
+}
+
+.scratch-frame-art {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.2));
+}
+
+.scratch-inner-slot {
+  position: absolute;
+  top: 30%;
+  bottom: 22.9%;
+  left: 18.5%;
+  right: 18.5%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border-radius: 44% / 48%;
+  overflow: hidden;
+}
+
+.scratch-revealed-face {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+  text-align: center;
+}
+
+.revealed-day {
+  font-family: var(--font-display);
+  font-size: clamp(0.48rem, 1vh, 0.58rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--peacock-teal);
+}
+
+.revealed-date {
+  margin-top: 0.1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 2.2vh, 1.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--maroon-ink);
+}
+
+/* Twinkling Sparks Around Revealed Date */
+.date-spark {
+  position: absolute;
+  font-size: 0.85rem;
+  color: #e6a817;
+  text-shadow: 0 0 8px rgba(255, 215, 80, 0.95), 0 0 14px rgba(255, 244, 180, 0.9);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sp-1 {
+  top: 12%;
+  left: 16%;
+}
+.sp-2 {
+  top: 10%;
+  right: 16%;
+}
+.sp-3 {
+  top: 46%;
+  left: 7%;
+}
+.sp-4 {
+  top: 46%;
+  right: 7%;
+}
+.sp-5 {
+  bottom: 12%;
+  left: 20%;
+}
+.sp-6 {
+  bottom: 12%;
+  right: 20%;
+}
+
+.scratch-revealed-face.is-sparkling .date-spark {
+  animation: sparkTwinkle 1.35s ease-in-out infinite;
+}
+
+.scratch-revealed-face.is-sparkling .sp-2 {
+  animation-delay: 0.25s;
+}
+.scratch-revealed-face.is-sparkling .sp-3 {
+  animation-delay: 0.5s;
+}
+.scratch-revealed-face.is-sparkling .sp-4 {
+  animation-delay: 0.75s;
+}
+.scratch-revealed-face.is-sparkling .sp-5 {
+  animation-delay: 0.95s;
+}
+.scratch-revealed-face.is-sparkling .sp-6 {
+  animation-delay: 1.15s;
+}
+
+@keyframes sparkTwinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25) rotate(22deg);
+  }
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 44% / 48%;
+  z-index: 2;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity 0.65s ease;
+}
+
+.scratch-canvas:active {
+  cursor: grabbing;
+}
+
+.scratch-canvas.is-cleared {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scratch-hint {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.72rem, 1.55vh, 0.84rem);
+  line-height: 1.1;
+  color: var(--muted-ink);
+}
+
+.quick-reveal-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin-left: 0.2rem;
+  font-family: inherit;
+  font-style: italic;
+  font-size: inherit;
+  color: var(--peacock-teal);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Golden Plaque Countdown Area */
+.date-plaque-zone {
+  position: absolute;
+  top: 66.8%;
+  height: 8.6%;
+  left: 26.5%;
+  right: 26.5%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.countdown-reveal {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff2c8;
+  border-radius: 999px;
+  box-shadow: 0 0 8px 4px #fff2c8;
+  padding: 0 0.2rem;
+  animation: popInCountdown 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.countdown-reveal[hidden] {
+  display: none;
+}
+
+@keyframes popInCountdown {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.countdown-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.22rem;
+}
+
+.cd-tile {
+  padding: 0.22rem 0.04rem;
+  border-radius: 7px;
+  background: linear-gradient(160deg, #0d4b53, #06252b);
+  border: 1px solid rgba(214, 175, 73, 0.8);
+  box-shadow: 0 2px 6px rgba(6, 37, 43, 0.2);
+}
+
+.cd-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(0.76rem, 1.75vh, 0.95rem);
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1.05;
+}
+
+.cd-lbl {
+  display: block;
+  font-size: 0.42rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 241, 194, 0.85);
+}
+
+.plaque-waiting {
+  position: absolute;
+  top: 81.2%;
+  left: 16%;
+  right: 16%;
+  margin: 0;
+  z-index: 5;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.7rem, 1.45vh, 0.82rem);
+  color: var(--maroon-ink);
+}
+
+.plaque-waiting[hidden] {
+  display: none;
+}
+
+/* =====================================================
+   PAGE 5 & PAGE 6: VENUE & SIBLINGS
+   ===================================================== */
+.venue-inner-content {
+  position: absolute;
+  top: 23%;
+  bottom: 33%;
+  left: 18%;
+  right: 18%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.55rem, 1.8vh, 1.1rem);
+  text-align: center;
+}
+
+.venue-heading {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 3vh, 1.8rem);
+  font-weight: 700;
+  color: var(--maroon-ink);
+}
+
+.venue-address {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.98rem, 2.15vh, 1.22rem);
+  font-weight: 600;
+  color: var(--charcoal-ink);
+}
+
+.venue-time {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--muted-ink);
+}
+
+.siblings-heading {
+  margin: 0.12rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.7vh, 1.62rem);
+  font-weight: 700;
+  color: var(--maroon-ink);
+}
+
+.siblings-names {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.95rem, 4.4vh, 2.6rem);
+  line-height: 1.14;
+  color: var(--peacock-dark);
+}
+
+.siblings-note {
+  margin: 0.45rem 0 0;
+  max-width: 24ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.88rem, 1.85vh, 1.04rem);
+  line-height: 1.38;
+  color: var(--muted-ink);
+}
+
+.replay-pill-btn {
+  margin-top: 0.25rem;
+  border: 1px solid rgba(140, 99, 24, 0.5);
+  background: rgba(255, 250, 238, 0.9);
+  color: var(--maroon-ink);
+  padding: 0.38rem 0.92rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.replay-pill-btn:hover {
+  background: #fff;
+}
+
+/* Sound Toggle Button */
+.sound-toggle-btn {
+  position: absolute;
+  bottom: 14px;
+  right: 12px;
+  z-index: 35;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 241, 194, 0.45);
+  background: rgba(7, 30, 34, 0.75);
+  color: var(--gold-light);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 0.9rem;
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swing-rig,
+  .seal-pulse-ring,
+  .swaying-bell {
+    animation: none;
+  }
+}
